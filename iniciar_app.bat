@@ -17,9 +17,9 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Iniciando Backend FastAPI (puerto 8000) y Frontend Vite (puerto 5173)...
-start "Backend FastAPI (8000)" /D "%ROOT%" cmd /k python -m uvicorn backend.main:app --reload --port 8000
-start "Frontend Vite (5173)" /D "%ROOT%frontend" cmd /k pnpm run dev -- --port 5173
+echo Iniciando Backend FastAPI (puerto 8173) y Frontend Vite (puerto 5273)...
+start "Backend FastAPI (8173)" /D "%ROOT%" cmd /k python -m uvicorn backend.main:app --reload --port 8173
+start "Frontend Vite (5273)" /D "%ROOT%frontend" cmd /k pnpm run dev -- --port 5273
 
 timeout /t 3 /nobreak >nul
-start "" "http://localhost:5173"
+start "" "http://localhost:5273"

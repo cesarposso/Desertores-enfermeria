@@ -69,7 +69,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Habilitar CORS para integración con React / Vite (localhost:5173 u otros)
+# Habilitar CORS para integración con React / Vite (localhost:5273 u otros)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

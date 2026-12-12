@@ -124,10 +124,10 @@ python backend/train.py
 
 ### 4. Iniciar el servidor API
 ```bash
-uvicorn backend.main:app --reload --port 8000
+uvicorn backend.main:app --reload --port 8173
 ```
 La documentación interactiva Swagger estará disponible en:
-`http://localhost:8000/docs`
+`http://localhost:8173/docs`
 
 ### 5. Ejecutar la suite de pruebas automatizadas
 ```bash
@@ -148,7 +148,7 @@ python -m pytest tests/ -v
 
 ```bash
 # 1. Iniciar el backend primero (en una terminal aparte)
-uvicorn backend.main:app --reload --port 8000
+uvicorn backend.main:app --reload --port 8173
 
 # 2. Iniciar el servidor de desarrollo del frontend
 cd frontend
@@ -156,7 +156,7 @@ pnpm install      # solo la primera vez
 pnpm run dev
 ```
 
-Abre **http://localhost:5173** en el navegador.
+Abre **http://localhost:5273** en el navegador.
 
 ### Estructura del frontend
 

@@ -1,7 +1,7 @@
 // Cliente de API — Panel de Alerta Temprana
-// Conecta con backend FastAPI en http://localhost:8000
+// Conecta con backend FastAPI en http://localhost:8173
 
-const BASE_URL = 'http://localhost:8000'
+const BASE_URL = 'http://localhost:8173'
 
 // ── Paleta de Colores Centralizada (Universidad de Pamplona + Riesgos) ──────
 

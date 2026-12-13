@@ -12,6 +12,7 @@ import AlumnosEnRiesgo from './pages/AlumnosEnRiesgo'
 import Materias from './pages/Materias'
 import Modelos from './pages/Modelos'
 import Simulador from './pages/Simulador'
+import Asistente from './pages/Asistente'
 
 export default function App() {
   const location = useLocation()
@@ -53,6 +54,7 @@ export default function App() {
                   <Route path="/materias" element={<Materias />} />
                   <Route path="/modelos" element={<Modelos />} />
                   <Route path="/simulador" element={<Simulador />} />
+                  <Route path="/asistente" element={<Asistente />} />
                   <Route path="*" element={<Navigate replace to="/resumen" />} />
                 </Routes>
               </motion.div>

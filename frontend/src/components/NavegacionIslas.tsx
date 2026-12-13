@@ -7,6 +7,7 @@ import {
   BookOpen,
   BarChart2,
   Sliders,
+  Sparkles,
   AlertTriangle,
   ShieldCheck,
   Moon,
@@ -21,6 +22,7 @@ const NAV_ITEMS = [
   { to: '/materias', label: 'Materias', shortLabel: 'Materias', icon: BookOpen },
   { to: '/modelos', label: 'Modelos', shortLabel: 'Modelos', icon: BarChart2 },
   { to: '/simulador', label: 'Simulador', shortLabel: 'Simular', icon: Sliders },
+  { to: '/asistente', label: 'Asistente IA', shortLabel: 'IA', icon: Sparkles },
 ] as const
 
 export function BarraSuperiorIslas() {
@@ -159,6 +161,7 @@ export function DockFlotanteDesktop() {
 
   const esOscuro = tema === 'dark'
   const enSimulador = location.pathname === '/simulador'
+  const enAsistente = location.pathname === '/asistente'
   const enPrioritarios =
     location.pathname === '/alumnos' && location.search.includes('nivel=alto')
 
@@ -179,6 +182,20 @@ export function DockFlotanteDesktop() {
         }`}
       >
         <Sliders className="h-4 w-4" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => navigate('/asistente')}
+        title="Ir al Asistente IA"
+        aria-label="Ir al Asistente IA de Tutoría"
+        className={`pressable hover-scale flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unipamplona-dorado ${
+          enAsistente
+            ? 'bg-unipamplona-rojo text-white'
+            : 'text-zinc-300 hover:bg-white/10 hover:text-white'
+        }`}
+      >
+        <Sparkles className="h-4 w-4" aria-hidden="true" />
       </button>
 
       <button
@@ -250,7 +267,7 @@ export function DockMovilInferior() {
       aria-label="Navegación móvil"
       className="md:hidden fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-40 rounded-full border border-white/10 bg-[#18181B]/95 p-1.5 shadow-2xl backdrop-blur-md dark:bg-[#27272A]/95"
     >
-      <ul className="grid grid-cols-5 items-center gap-1">
+      <ul className="grid grid-cols-6 items-center gap-1">
         {NAV_ITEMS.map(({ to, shortLabel, icon: Icon }) => {
           const esAlumnos = to === '/alumnos'
           const mostrarBadge =

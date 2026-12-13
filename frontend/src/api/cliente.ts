@@ -163,6 +163,115 @@ export interface ActualizarTutoriaPayload {
   fecha?: string
 }
 
+// ── Tipos del Módulo Asistente IA (Copiloto + Simulador de Entrevista) ─────
+
+export type HorizonteIntervencion = 'esta_semana' | 'proximo_corte' | 'seguimiento_semestre'
+export type ResponsableIntervencion = 'docente' | 'estudiante' | 'bienestar_universitario' | 'conjunto'
+
+export interface FuenteRAG {
+  id_documento: string
+  titulo: string
+  seccion: string
+  fragmento: string
+  similitud: number
+}
+
+export interface TrazaHerramienta {
+  herramienta: string
+  argumentos: string
+  resumen_resultado: string
+}
+
+export interface EstadoAsistente {
+  configurado: boolean
+  proveedor: string
+  modelo_chat: string
+  modelo_embeddings: string
+  documentos_rag: number
+  chunks_rag: number
+  orquestador: string
+  mcp_disponible: boolean
+  mensaje: string
+}
+
+export interface MensajeHistorialAsistente {
+  rol: 'docente' | 'asistente'
+  contenido: string
+}
+
+export interface ConsultaAsistentePayload {
+  mensaje: string
+  codigo_estudiante?: string
+  historial?: MensajeHistorialAsistente[]
+}
+
+export interface AccionIntervencion {
+  horizonte: HorizonteIntervencion
+  accion: string
+  responsable: ResponsableIntervencion
+  justificacion: string
+}
+
+export interface PlanTutoriaEstructurado {
+  resumen_situacion: string
+  nivel_prioridad: NivelRiesgo
+  enfoque_conversacion: string
+  acciones_priorizadas: AccionIntervencion[]
+  preguntas_apertura_entrevista: string[]
+  rutas_institucionales: string[]
+  criterio_seguimiento: string
+}
+
+export interface RespuestaAsistente {
+  respuesta_texto: string
+  plan_tutoria: PlanTutoriaEstructurado | null
+  codigo_estudiante: string | null
+  herramientas_usadas: TrazaHerramienta[]
+  fuentes_rag: FuenteRAG[]
+  auditoria_etica_aprobada: boolean
+  reintentos_eticos: number
+  datos_sinteticos: boolean
+  aviso_etico: string
+}
+
+export interface TurnoEntrevista {
+  rol: 'docente' | 'estudiante'
+  contenido: string
+}
+
+export interface SimularEntrevistaTurnoPayload {
+  codigo_estudiante: string
+  mensaje_docente: string
+  historial: TurnoEntrevista[]
+}
+
+export interface SimularEntrevistaTurnoResponse {
+  codigo_estudiante: string
+  respuesta_estudiante: string
+  estado_emocional_percibido: string
+  sugerencia_sutil_docente: string | null
+  datos_sinteticos: boolean
+  aviso_etico: string
+}
+
+export interface EvaluarEntrevistaPayload {
+  codigo_estudiante: string
+  historial: TurnoEntrevista[]
+}
+
+export interface EvaluacionEntrevistaResponse {
+  codigo_estudiante: string
+  puntaje_global: number
+  resumen_evaluacion: string
+  fortalezas_comunicativas: string[]
+  oportunidades_mejora: string[]
+  alertas_tono_punitivo: string[]
+  preguntas_sugeridas: string[]
+  fuentes_rag: FuenteRAG[]
+  datos_sinteticos: boolean
+  aviso_etico: string
+}
+
 // ── Fetch interno ──────────────────────────────────────────────────────────
 
 async function fetchApi<T>(url: string, opciones?: RequestInit): Promise<T> {
@@ -172,6 +281,19 @@ async function fetchApi<T>(url: string, opciones?: RequestInit): Promise<T> {
   })
   if (!response.ok) {
     const texto = await response.text()
+    try {
+      const parsed = JSON.parse(texto) as { detail?: string }
+      if (parsed?.detail) {
+        throw new Error(parsed.detail)
+      }
+    } catch (err) {
+      if (err instanceof Error && err.message !== texto && !texto.startsWith('{')) {
+        throw err
+      }
+      if (err instanceof Error && texto.includes('"detail"')) {
+        throw err
+      }
+    }
     throw new Error(`Error ${response.status}: ${texto}`)
   }
   return response.json() as Promise<T>
@@ -213,6 +335,37 @@ export async function simularRiesgo(input: SimuladorInput): Promise<SimuladorOut
   return fetchApi<SimuladorOutput>('/api/predecir', {
     method: 'POST',
     body: JSON.stringify(input),
+  })
+}
+
+export async function obtenerEstadoAsistente(): Promise<EstadoAsistente> {
+  return fetchApi<EstadoAsistente>('/api/asistente/estado')
+}
+
+export async function consultarAsistente(
+  payload: ConsultaAsistentePayload,
+): Promise<RespuestaAsistente> {
+  return fetchApi<RespuestaAsistente>('/api/asistente/consultar', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export async function enviarTurnoEntrevista(
+  payload: SimularEntrevistaTurnoPayload,
+): Promise<SimularEntrevistaTurnoResponse> {
+  return fetchApi<SimularEntrevistaTurnoResponse>('/api/asistente/simular-entrevista/turno', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export async function evaluarEntrevista(
+  payload: EvaluarEntrevistaPayload,
+): Promise<EvaluacionEntrevistaResponse> {
+  return fetchApi<EvaluacionEntrevistaResponse>('/api/asistente/simular-entrevista/evaluar', {
+    method: 'POST',
+    body: JSON.stringify(payload),
   })
 }
 

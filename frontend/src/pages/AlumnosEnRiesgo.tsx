@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo, useRef, useCallback } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   obtenerEstudiantesRiesgo,
@@ -26,11 +26,14 @@ import {
   AlertCircle,
   Users,
   AlertTriangle,
+  Sparkles,
+  MessageSquareHeart,
 } from 'lucide-react'
 
 const FILAS_POR_PAGINA = 25
 
 export default function AlumnosEnRiesgo() {
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const reducirMovimiento = useReducedMotion()
   const { actualizarPendientesDesdeLista } = useEstadoPanel()
@@ -843,6 +846,48 @@ export default function AlumnosEnRiesgo() {
                       ? 'Reasignar / actualizar fecha'
                       : 'Marcar como citado a tutoría'}
                   </button>
+                </div>
+
+                <div className="bento-card p-5 space-y-3">
+                  <div className="flex items-center gap-2 border-b border-black/5 pb-2.5 dark:border-white/10">
+                    <Sparkles className="h-4 w-4 text-unipamplona-rojo" aria-hidden="true" />
+                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-[#F4F4F5]">
+                      Asistente IA de Tutoría
+                    </h3>
+                  </div>
+                  <p className="text-xs text-zinc-600 dark:text-[#A1A1AA]">
+                    Prepara la conversación formativa con datos reales y guías pedagógicas para{' '}
+                    <strong className="tabular-nums text-zinc-900 dark:text-[#F4F4F5]">
+                      {estudianteSeleccionado.codigo_estudiante}
+                    </strong>
+                    .
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const codigo = encodeURIComponent(estudianteSeleccionado.codigo_estudiante)
+                        cerrarDrawer()
+                        navigate(`/asistente?estudiante=${codigo}&modo=copiloto`)
+                      }}
+                      className="pressable inline-flex items-center justify-center gap-1.5 rounded-full border border-black/10 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-100 dark:border-white/15 dark:bg-white/[0.06] dark:text-zinc-100 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unipamplona-dorado"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Preparar plan con IA</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const codigo = encodeURIComponent(estudianteSeleccionado.codigo_estudiante)
+                        cerrarDrawer()
+                        navigate(`/asistente?estudiante=${codigo}&modo=entrevista`)
+                      }}
+                      className="pressable inline-flex items-center justify-center gap-1.5 rounded-full border border-teal-300/80 bg-teal-50 px-3.5 py-2 text-xs font-medium text-teal-900 hover:bg-teal-100 dark:border-teal-400/30 dark:bg-teal-500/15 dark:text-teal-200 dark:hover:bg-teal-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-unipamplona-dorado"
+                    >
+                      <MessageSquareHeart className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Ensayar entrevista</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 

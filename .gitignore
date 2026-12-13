@@ -224,6 +224,8 @@ __marimo__/
 
 # Proyecto
 *.sqlite
+backend/data/rag_index.npz
+backend/data/rag_chunks.json
 node_modules/
 !frontend/src/lib/
 

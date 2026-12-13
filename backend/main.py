@@ -27,6 +27,7 @@ from backend.schemas import (
 from backend.db import init_db, get_estudiantes_riesgo, actualizar_tutoria
 from backend.explainability import calcular_explicabilidad_local
 from backend.fuzzy_model import evaluar_estudiante_difuso
+from backend.ai.router import router as asistente_router
 
 
 DB_PATH = os.path.join("backend", "data", "database.sqlite")
@@ -77,6 +78,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(asistente_router)
 
 
 @app.get(
